@@ -1,0 +1,2907 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "futgg.CampaignSquad": {
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "highlightedPlayersEaIds": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "imagePath": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rarityEaIds": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "rarityGroupId": {
+          "type": "integer"
+        },
+        "releaseDate": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.CampaignSquadCatalog": {
+      "properties": {
+        "raritySquads": {
+          "items": {
+            "$ref": "#/definitions/futgg.CampaignSquad"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.CampaignSquadResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/futgg.CampaignSquadCatalog"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PlayerSortCatalog": {
+      "properties": {
+        "game": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/futgg.PlayerSortGroup"
+          },
+          "type": "array"
+        },
+        "platform": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PlayerSortChoice": {
+      "properties": {
+        "ascending": {
+          "type": "string"
+        },
+        "descending": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PlayerSortGroup": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/futgg.PlayerSortChoice"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PlayerSortResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/futgg.PlayerSortCatalog"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PriceRangeChange": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "marketObservedAt": {
+          "type": "string"
+        },
+        "maxPrice": {
+          "type": "integer"
+        },
+        "minPrice": {
+          "type": "integer"
+        },
+        "observedAt": {
+          "type": "string"
+        },
+        "player": {
+          "$ref": "#/definitions/futgg.PriceRangePlayer"
+        },
+        "previousMaxPrice": {
+          "type": "integer"
+        },
+        "previousMinPrice": {
+          "type": "integer"
+        },
+        "previousRangeObservedAt": {
+          "type": "string"
+        },
+        "wasExtinct": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PriceRangePage": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/futgg.PriceRangeChange"
+          },
+          "type": "array"
+        },
+        "nextCursor": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PriceRangePlayer": {
+      "properties": {
+        "clubImageUrl": {
+          "type": "string"
+        },
+        "eaId": {
+          "type": "integer"
+        },
+        "firstName": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "isDynamic": {
+          "type": "boolean"
+        },
+        "lastName": {
+          "type": "string"
+        },
+        "leagueImageUrl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nationImageUrl": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "overall": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "string"
+        },
+        "rarity": {
+          "type": "string"
+        },
+        "rarityImageUrl": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.PriceRangeResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "properties": {
+            "data": {
+              "$ref": "#/definitions/futgg.PriceRangePage"
+            }
+          },
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "futgg.ResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/futgg/fc27/campaign-squads": {
+      "get": {
+        "description": "Returns the complete published campaign-squad list with native IDs, labels, date-only release dates, resource links and highlighted player/rarity EA references. Pass id to player rarity_squad_id or excluded_rarity_squad_id; other references are separate namespaces. Publication references refresh automatically. The list preserves publisher order and includes the native color, imagePath and imageUrl fields.",
+        "operationId": "futgg-fc27-campaign-squads",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.CampaignSquadResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover published FC27 campaign squads",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/catalog": {
+      "get": {
+        "description": "Returns native catalog IDs, EA IDs and labels. Nation, league, grouped-club and rarity filters use eaId. Campaign-squad filters use the distinct id values from campaign-squads discovery.",
+        "operationId": "futgg-fc27-catalog",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover FC27 native card catalogs",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/cheapest-by-rating": {
+      "get": {
+        "description": "Returns fut.gg's Cheapest by Rating overview: for each overall rating from 81 to 93 the cheapest listed cards (up to eleven per rating, cheapest first) with price, EA id, name, position code, provider-relative URL and image paths. platform selects the Console (ps5, default) or PC market. Every player filter the source honours is accepted with the same value space as the players route (catalog eaId selectors, campaign-squad ids, positions, foot, gender, body types, acceleration types, name, stars, holographic controls and the numeric bounds); a rating with no matching card is simply absent. sorts, page and count are not accepted because the source ignores them. Prices are source-published listings, not a computed index.",
+        "operationId": "futgg-fc27-cheapest-by-rating",
+        "parameters": [
+          {
+            "description": "Market platform; omission uses the native Console default",
+            "enum": [
+              "ps5",
+              "pc"
+            ],
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          },
+          {
+            "description": "Nation eaId from the catalog",
+            "in": "query",
+            "name": "nation_id",
+            "type": "integer"
+          },
+          {
+            "description": "League eaId from the catalog",
+            "in": "query",
+            "name": "league_id",
+            "type": "integer"
+          },
+          {
+            "description": "Native grouped-club eaId from the catalog",
+            "in": "query",
+            "name": "club_id",
+            "type": "integer"
+          },
+          {
+            "description": "Rarity eaId from the catalog",
+            "in": "query",
+            "name": "rarity_id",
+            "type": "integer"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native campaign-squad id values from campaign-squads; CSV OR selection, distinct from rarity/player EA IDs",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "rarity_squad_id",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native campaign-squad id values to exclude; CSV selection",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "excluded_rarity_squad_id",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated primary/alternative positions:0,3,5,7,10,12,14,16,18,23,25,27; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                0,
+                3,
+                5,
+                7,
+                10,
+                12,
+                14,
+                16,
+                18,
+                23,
+                25,
+                27
+              ],
+              "type": "integer"
+            },
+            "name": "positions",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated strong-foot codes:1 right,2 left; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "foot",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native gender codes:1 male,2 female; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "gender",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native body-type codes:1,2,3,4,5,6,7,8,9,10; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "type": "integer"
+            },
+            "name": "body_types",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated possible chemistry-style codes:1 explosive,2 lengthy,3 controlled; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "name": "accelerate_types",
+            "type": "array"
+          },
+          {
+            "description": "Native player name search text, up to 1024 bytes",
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            "name": "skill_moves",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            "name": "weak_foot",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native types:1 Regular (holographic),2 Pristine; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "holographic_type",
+            "type": "array"
+          },
+          {
+            "description": "Omit for native Hide mode; true includes holographics,only restricts to holographics",
+            "enum": [
+              "true",
+              "only"
+            ],
+            "in": "query",
+            "name": "show_holographics",
+            "type": "string"
+          },
+          {
+            "description": "Native inclusive lower bound: Min OVR (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "overall__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max OVR (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "overall__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Item Score (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "grading_score__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Item Score (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "grading_score__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Price (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "price__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Price (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "price__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Positions (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "number_of_positions__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Positions (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "number_of_positions__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min PlayStyles (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max PlayStyles (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min PlayStyles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max PlayStyles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Roles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Roles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Roles++ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Roles++ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Price (pc); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "pc_price__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Price (pc); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "pc_price__lte",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the cheapest FC27 card at each rating",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/cheapest-price-per-rating": {
+      "get": {
+        "description": "Returns fut.gg's cheapest listed price for every overall rating the source publishes (76 to 97 at capture, 0 meaning nothing listed) as a rating-to-price map. The source takes no platform or edition selector on this resource and publishes the current edition; it is not a price history.",
+        "operationId": "futgg-fc27-cheapest-price-per-rating",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the cheapest FC27 price at each rating",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/chemistry-style-roles": {
+      "get": {
+        "description": "Returns the publisher's complete style, position and role gain/rank dataset with its cohort metadata and native values. It does not calculate boosts, new rankings, recommendations or player eligibility. Publication references refresh automatically.",
+        "operationId": "futgg-fc27-chemistry-style-roles",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the published FC27 chemistry-style role dataset",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/definitions": {
+      "get": {
+        "description": "Reads the source batch metadata endpoint with EA item IDs and preserves card identity/stat fields. This does not fetch accounts or install anything.",
+        "operationId": "futgg-fc27-definitions",
+        "parameters": [
+          {
+            "description": "Comma-separated EA item IDs, 1 to 100",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get native FC27 card definitions",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/evolutions": {
+      "get": {
+        "description": "Reads native expiry/cosmetic/name/page/full-list options and preserves source evolution rules, level tasks, upgrade choices, published metrics and example cards. include_cosmetics=false does not mean every returned isCosmeticEvolution is false; the source option is forwarded without a local partition. Omission preserves the underlying API default; explicitly request include_cosmetics=true to match the current FC27 UI. No eligible-player/path generation, account tracking or local calculation.",
+        "operationId": "futgg-fc27-evolutions",
+        "parameters": [
+          {
+            "description": "One-based source page; omission resolves native page1",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Native integer size; nonpositive uses source default30; ignored in full mode",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "description": "Native evolution name search, up to1024bytes",
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "description": "Native expired-list selector; explicit false preserved",
+            "in": "query",
+            "name": "only_expired",
+            "type": "boolean"
+          },
+          {
+            "description": "Native option that widens source cosmetic coverage; not an exclusive type predicate",
+            "in": "query",
+            "name": "include_cosmetics",
+            "type": "boolean"
+          },
+          {
+            "description": "Return source data-only full-list mode; ignores paging controls",
+            "in": "query",
+            "name": "no_pagination",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse FC27 evolution metadata",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/evolutions/{slug}": {
+      "get": {
+        "description": "Uses the source evolution slug and returns native game/rule/level/upgrade metadata with its published raw-definition example. This differs from list example-card wrappers. Preserves nulls and source order while excluding biography/account/editorial/internal engine data. No previous-edition fallback, player/path generation, local upgrades or media execution.",
+        "operationId": "futgg-fc27-evolution",
+        "parameters": [
+          {
+            "description": "Native evolution slug from listing; numeric prefix is the site evolution ID, not EA ID",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 evolution detail",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/gg-rating-ranks": {
+      "get": {
+        "description": "Returns every native role histogram with source scale and bucket data. Role IDs are distinct from card EA item IDs. This returns the publisher's dataset without calculating new player ranks or percentiles.",
+        "operationId": "futgg-fc27-gg-rating-ranks",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get FC27 published GG-rating rank histograms",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/gg-ratings": {
+      "get": {
+        "description": "Returns the complete native compact rating dataset with delta-coded EA item IDs, positions and scaled scores. Source fields, order, wire version and sentinel values remain intact. Publication references refresh automatically.",
+        "operationId": "futgg-fc27-gg-ratings",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get FC27 published GG ratings",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/manager-facets": {
+      "get": {
+        "description": "Returns every native manager-specific nation/league facet and count, plus the site's queryValue conversion and supported platform/quality/extinction values. A nullable unresolved league ID maps to queryValue0 exactly as the site's selector does. Generic core catalogs are not substituted for this consuming namespace.",
+        "operationId": "futgg-fc27-manager-facets",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover FC27 manager filter values",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/manager-leagues": {
+      "get": {
+        "description": "Returns the complete native manager-league modifier catalog with IDs, names and published manager counts. This is a separate namespace from manager IDs and does not compute assignments or join price observations.",
+        "operationId": "futgg-fc27-manager-leagues",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 manager league modifiers",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/managers": {
+      "get": {
+        "description": "Returns the native manager-item page and pagination, preserving source order and market-observation metadata. Supports source price bounds, extinction, name, nation, league and quality controls without joining separate price snapshots or calculating prices. Use manager facet queryValue values, including league0 for unresolved leagues. Biography, portrait and image fields are returned when the source publishes them.",
+        "operationId": "futgg-fc27-managers",
+        "parameters": [
+          {
+            "description": "Native platform; omission uses the source default",
+            "enum": [
+              "ps5",
+              "pc"
+            ],
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          },
+          {
+            "description": "Native card quality; all is a no-filter sentinel",
+            "enum": [
+              "all",
+              "bronze",
+              "silver",
+              "gold"
+            ],
+            "in": "query",
+            "name": "quality",
+            "type": "string"
+          },
+          {
+            "description": "Native price-listing selector",
+            "enum": [
+              "all",
+              "only",
+              "hide"
+            ],
+            "in": "query",
+            "name": "extinct",
+            "type": "string"
+          },
+          {
+            "description": "Native name search, at most100characters",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "description": "queryValue from manager facet nations",
+            "in": "query",
+            "name": "nation",
+            "type": "integer"
+          },
+          {
+            "description": "queryValue from manager facet leagues;0is unresolved",
+            "in": "query",
+            "name": "league",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive minimum;0is explicit and affects unpriced records",
+            "in": "query",
+            "name": "min_price",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive maximum",
+            "in": "query",
+            "name": "max_price",
+            "type": "integer"
+          },
+          {
+            "description": "Positive native page; out-of-range pages retain404",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Native page size1through96",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List FC27 managers using native market filters",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/managers/{id}": {
+      "get": {
+        "description": "Returns professional manager-item identity, nation, observed/default league, quality, rating and public market-observation fields. The requested manager ID is checked; biography, portrait and image fields are returned when the source publishes them; no inferred league assignment is added.",
+        "operationId": "futgg-fc27-manager",
+        "parameters": [
+          {
+            "description": "Native manager ID from the manager list; distinct from nation/league selectors",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read a native FC27 manager item",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/misc-prices": {
+      "get": {
+        "description": "Returns the complete native platform publication, including every item group and ID. Preserves prices, timestamps and available/no_listings/failed states with native nulls, without generating history, estimates or joined manager records. Rotating publication references refresh automatically.",
+        "operationId": "futgg-fc27-misc-prices",
+        "parameters": [
+          {
+            "description": "Native publication platform",
+            "enum": [
+              "ps5",
+              "pc"
+            ],
+            "in": "query",
+            "name": "platform",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 manager and consumable price observations",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/objective-categories": {
+      "get": {
+        "description": "Returns every source-backed group category, including the native coming-soon selector. The separate Season Pass campaign navigation row is excluded. UI-only Expiring Soon is not a server filter and is not offered. Native EA category IDs and optional flags are preserved; category_slug is the consuming value.",
+        "operationId": "futgg-fc27-objective-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover FC27 objective group categories",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/objectives": {
+      "get": {
+        "description": "Preserves native category, preview, expiry and pagination arguments/results. Current source quirk: omitted hide_expired hides expired groups, while explicit true or false both include them. The API forwards the native flag without locally correcting it. Full mode returns data only; paginated mode has currentPage,next,totalPages and no invented totalCount. No local expiry windows, squad building, account progress or reward aggregation.",
+        "operationId": "futgg-fc27-objective-groups",
+        "parameters": [
+          {
+            "description": "Native one-based page, default1",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Native size; nonpositive resolves default30; ignored in full mode",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "description": "Native group category",
+            "enum": [
+              "coming-soon",
+              "foundations",
+              "seasonal",
+              "campaigns",
+              "live-events",
+              "milestones",
+              "mastery",
+              "fc-pro"
+            ],
+            "in": "query",
+            "name": "category_slug",
+            "type": "string"
+          },
+          {
+            "description": "Return native complete data-only envelope",
+            "in": "query",
+            "name": "no_pagination",
+            "type": "boolean"
+          },
+          {
+            "description": "Native flag; omission and explicit presence differ as described",
+            "in": "query",
+            "name": "hide_expired",
+            "type": "boolean"
+          },
+          {
+            "description": "Include source-published taskless preview metadata",
+            "in": "query",
+            "name": "include_unreleased",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse FC27 objective groups",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/objectives/by-ea/{id}": {
+      "get": {
+        "description": "Uses group eaId, not its internal database id or a child objective EA id. Returns the same public parent group metadata as the slug resource, without account state or cross-edition fallback.",
+        "operationId": "futgg-fc27-objective-group-by-ea",
+        "parameters": [
+          {
+            "description": "Positive EA group ID from listing eaId",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 objective group by EA group ID",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/objectives/by-objective/{id}": {
+      "get": {
+        "description": "Uses objectivesEaIds or objectives[].eaId and returns the parent group, not a standalone task DTO. EA group IDs and database IDs are distinct. No account tracking or completion mutation.",
+        "operationId": "futgg-fc27-objective-group-by-objective",
+        "parameters": [
+          {
+            "description": "Positive child EA objective ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 parent group by EA objective ID",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/objectives/{slug}": {
+      "get": {
+        "description": "Reads a source group slug and preserves task rules, completion requirements, source rewards and optional values. objectivesCompletionCount is a public completion requirement, not user progress. No automatic previous-edition fallback, account data or locally built squad/reward totals.",
+        "operationId": "futgg-fc27-objective-group",
+        "parameters": [
+          {
+            "description": "Native objective group slug from listing",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 objective group detail",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/player-sorts": {
+      "get": {
+        "description": "Returns the complete accepted business-sort catalog for the native Console or PC context, grouped by source labels with exact ascending/descending values. Price uses different Console/PC keys. Pass one returned value as sorts to the FC27 players endpoint. Biological sorts are outside the game-card contract.",
+        "operationId": "futgg-fc27-player-sorts",
+        "parameters": [
+          {
+            "default": "console",
+            "description": "Native UI price-platform context",
+            "enum": [
+              "console",
+              "pc"
+            ],
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.PlayerSortResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover native FC27 player sorts",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/players": {
+      "get": {
+        "description": "Preserves source card, page/next and capped total metadata. Native definition predicates qualify position/body/foot/gender/acceleration filters; base accelerateType is not a substitute for possible chemistry-style types.",
+        "operationId": "futgg-fc27-players",
+        "parameters": [
+          {
+            "description": "Nation eaId from the catalog",
+            "in": "query",
+            "name": "nation_id",
+            "type": "integer"
+          },
+          {
+            "description": "League eaId from the catalog",
+            "in": "query",
+            "name": "league_id",
+            "type": "integer"
+          },
+          {
+            "description": "Native grouped-club eaId from the catalog",
+            "in": "query",
+            "name": "club_id",
+            "type": "integer"
+          },
+          {
+            "description": "Rarity eaId from the catalog",
+            "in": "query",
+            "name": "rarity_id",
+            "type": "integer"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native campaign-squad id values from campaign-squads; CSV OR selection, distinct from rarity/player EA IDs",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "rarity_squad_id",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Native campaign-squad id values to exclude; CSV selection",
+            "in": "query",
+            "items": {
+              "type": "integer"
+            },
+            "name": "excluded_rarity_squad_id",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated primary/alternative positions:0,3,5,7,10,12,14,16,18,23,25,27; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                0,
+                3,
+                5,
+                7,
+                10,
+                12,
+                14,
+                16,
+                18,
+                23,
+                25,
+                27
+              ],
+              "type": "integer"
+            },
+            "name": "positions",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated strong-foot codes:1 right,2 left; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "foot",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native gender codes:1 male,2 female; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "gender",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native body-type codes:1,2,3,4,5,6,7,8,9,10; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "type": "integer"
+            },
+            "name": "body_types",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated possible chemistry-style codes:1 explosive,2 lengthy,3 controlled; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "type": "integer"
+            },
+            "name": "accelerate_types",
+            "type": "array"
+          },
+          {
+            "description": "Native player name search text, up to 1024 bytes",
+            "in": "query",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            "name": "skill_moves",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            "name": "weak_foot",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Comma-separated native types:1 Regular (holographic),2 Pristine; OR within selection",
+            "in": "query",
+            "items": {
+              "enum": [
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            "name": "holographic_type",
+            "type": "array"
+          },
+          {
+            "description": "Omit for native Hide mode; true includes holographics,only restricts to holographics",
+            "enum": [
+              "true",
+              "only"
+            ],
+            "in": "query",
+            "name": "show_holographics",
+            "type": "string"
+          },
+          {
+            "description": "Native inclusive lower bound: Min OVR (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "overall__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max OVR (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "overall__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Item Score (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "grading_score__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Item Score (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "grading_score__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Price (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "price__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Price (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "price__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Positions (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "number_of_positions__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Positions (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "number_of_positions__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min PlayStyles (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max PlayStyles (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min PlayStyles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max PlayStyles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "playstyles_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Roles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Roles+ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Roles++ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_plus_count__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Roles++ (console); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "role_plus_plus_count__lte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive lower bound: Min Price (pc); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "pc_price__gte",
+            "type": "integer"
+          },
+          {
+            "description": "Native inclusive upper bound: Max Price (pc); zero is forwarded unchanged",
+            "in": "query",
+            "minimum": 0,
+            "name": "pc_price__lte",
+            "type": "integer"
+          },
+          {
+            "default": 1,
+            "description": "Native one-based page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 3,
+            "description": "API result count bound, 1 to 100",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "Single native signed key from player-sorts discovery; omit for native GG-rating order",
+            "enum": [
+              "-attribute_acceleration",
+              "-attribute_aggression",
+              "-attribute_agility",
+              "-attribute_balance",
+              "-attribute_ball_control",
+              "-attribute_composure",
+              "-attribute_crossing",
+              "-attribute_curve",
+              "-attribute_defensive_awareness",
+              "-attribute_dribbling",
+              "-attribute_finishing",
+              "-attribute_fk_accuracy",
+              "-attribute_gk_diving",
+              "-attribute_gk_handling",
+              "-attribute_gk_kicking",
+              "-attribute_gk_positioning",
+              "-attribute_gk_reflexes",
+              "-attribute_heading_accuracy",
+              "-attribute_interceptions",
+              "-attribute_jumping",
+              "-attribute_long_passing",
+              "-attribute_long_shots",
+              "-attribute_penalties",
+              "-attribute_positioning",
+              "-attribute_reactions",
+              "-attribute_short_passing",
+              "-attribute_shot_power",
+              "-attribute_sliding_tackle",
+              "-attribute_sprint_speed",
+              "-attribute_stamina",
+              "-attribute_standing_tackle",
+              "-attribute_strength",
+              "-attribute_vision",
+              "-attribute_volleys",
+              "-created_at",
+              "-current_price",
+              "-face_defending",
+              "-face_dribbling",
+              "-face_pace",
+              "-face_passing",
+              "-face_physicality",
+              "-face_shooting",
+              "-gg_rating",
+              "-gk_face_diving",
+              "-gk_face_handling",
+              "-gk_face_kicking",
+              "-gk_face_positioning",
+              "-gk_face_reflexes",
+              "-gk_face_speed",
+              "-grading_score",
+              "-number_of_all_playstyles",
+              "-number_of_playstyles",
+              "-number_of_playstyles_plus",
+              "-overall",
+              "-pc_current_price",
+              "-pos_0_gg_rating",
+              "-pos_10_gg_rating",
+              "-pos_12_gg_rating",
+              "-pos_14_gg_rating",
+              "-pos_16_gg_rating",
+              "-pos_18_gg_rating",
+              "-pos_23_gg_rating",
+              "-pos_25_gg_rating",
+              "-pos_27_gg_rating",
+              "-pos_3_gg_rating",
+              "-pos_5_gg_rating",
+              "-pos_7_gg_rating",
+              "-role_10_gg_rating",
+              "-role_11_gg_rating",
+              "-role_12_gg_rating",
+              "-role_13_gg_rating",
+              "-role_14_gg_rating",
+              "-role_15_gg_rating",
+              "-role_16_gg_rating",
+              "-role_17_gg_rating",
+              "-role_1_gg_rating",
+              "-role_23_gg_rating",
+              "-role_24_gg_rating",
+              "-role_25_gg_rating",
+              "-role_26_gg_rating",
+              "-role_27_gg_rating",
+              "-role_2_gg_rating",
+              "-role_37_gg_rating",
+              "-role_38_gg_rating",
+              "-role_39_gg_rating",
+              "-role_3_gg_rating",
+              "-role_40_gg_rating",
+              "-role_45_gg_rating",
+              "-role_46_gg_rating",
+              "-role_47_gg_rating",
+              "-role_48_gg_rating",
+              "-role_49_gg_rating",
+              "-role_4_gg_rating",
+              "-role_50_gg_rating",
+              "-role_51_gg_rating",
+              "-role_52_gg_rating",
+              "-role_53_gg_rating",
+              "-role_54_gg_rating",
+              "-role_55_gg_rating",
+              "-role_56_gg_rating",
+              "-role_57_gg_rating",
+              "-role_58_gg_rating",
+              "-role_5_gg_rating",
+              "-role_63_gg_rating",
+              "-role_64_gg_rating",
+              "-role_65_gg_rating",
+              "-role_66_gg_rating",
+              "-role_6_gg_rating",
+              "-role_71_gg_rating",
+              "-role_72_gg_rating",
+              "-role_74_gg_rating",
+              "-role_75_gg_rating",
+              "-role_7_gg_rating",
+              "-role_8_gg_rating",
+              "-role_9_gg_rating",
+              "-total_face_stats",
+              "-total_igs",
+              "attribute_acceleration",
+              "attribute_aggression",
+              "attribute_agility",
+              "attribute_balance",
+              "attribute_ball_control",
+              "attribute_composure",
+              "attribute_crossing",
+              "attribute_curve",
+              "attribute_defensive_awareness",
+              "attribute_dribbling",
+              "attribute_finishing",
+              "attribute_fk_accuracy",
+              "attribute_gk_diving",
+              "attribute_gk_handling",
+              "attribute_gk_kicking",
+              "attribute_gk_positioning",
+              "attribute_gk_reflexes",
+              "attribute_heading_accuracy",
+              "attribute_interceptions",
+              "attribute_jumping",
+              "attribute_long_passing",
+              "attribute_long_shots",
+              "attribute_penalties",
+              "attribute_positioning",
+              "attribute_reactions",
+              "attribute_short_passing",
+              "attribute_shot_power",
+              "attribute_sliding_tackle",
+              "attribute_sprint_speed",
+              "attribute_stamina",
+              "attribute_standing_tackle",
+              "attribute_strength",
+              "attribute_vision",
+              "attribute_volleys",
+              "created_at",
+              "current_price",
+              "face_defending",
+              "face_dribbling",
+              "face_pace",
+              "face_passing",
+              "face_physicality",
+              "face_shooting",
+              "gg_rating",
+              "gk_face_diving",
+              "gk_face_handling",
+              "gk_face_kicking",
+              "gk_face_positioning",
+              "gk_face_reflexes",
+              "gk_face_speed",
+              "grading_score",
+              "number_of_all_playstyles",
+              "number_of_playstyles",
+              "number_of_playstyles_plus",
+              "overall",
+              "pc_current_price",
+              "pos_0_gg_rating",
+              "pos_10_gg_rating",
+              "pos_12_gg_rating",
+              "pos_14_gg_rating",
+              "pos_16_gg_rating",
+              "pos_18_gg_rating",
+              "pos_23_gg_rating",
+              "pos_25_gg_rating",
+              "pos_27_gg_rating",
+              "pos_3_gg_rating",
+              "pos_5_gg_rating",
+              "pos_7_gg_rating",
+              "role_10_gg_rating",
+              "role_11_gg_rating",
+              "role_12_gg_rating",
+              "role_13_gg_rating",
+              "role_14_gg_rating",
+              "role_15_gg_rating",
+              "role_16_gg_rating",
+              "role_17_gg_rating",
+              "role_1_gg_rating",
+              "role_23_gg_rating",
+              "role_24_gg_rating",
+              "role_25_gg_rating",
+              "role_26_gg_rating",
+              "role_27_gg_rating",
+              "role_2_gg_rating",
+              "role_37_gg_rating",
+              "role_38_gg_rating",
+              "role_39_gg_rating",
+              "role_3_gg_rating",
+              "role_40_gg_rating",
+              "role_45_gg_rating",
+              "role_46_gg_rating",
+              "role_47_gg_rating",
+              "role_48_gg_rating",
+              "role_49_gg_rating",
+              "role_4_gg_rating",
+              "role_50_gg_rating",
+              "role_51_gg_rating",
+              "role_52_gg_rating",
+              "role_53_gg_rating",
+              "role_54_gg_rating",
+              "role_55_gg_rating",
+              "role_56_gg_rating",
+              "role_57_gg_rating",
+              "role_58_gg_rating",
+              "role_5_gg_rating",
+              "role_63_gg_rating",
+              "role_64_gg_rating",
+              "role_65_gg_rating",
+              "role_66_gg_rating",
+              "role_6_gg_rating",
+              "role_71_gg_rating",
+              "role_72_gg_rating",
+              "role_74_gg_rating",
+              "role_75_gg_rating",
+              "role_7_gg_rating",
+              "role_8_gg_rating",
+              "role_9_gg_rating",
+              "total_face_stats",
+              "total_igs"
+            ],
+            "in": "query",
+            "name": "sorts",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search native FC27 player cards",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/price-index": {
+      "get": {
+        "description": "Returns native delta-coded EA item identifiers and sparse price/token metadata, preserving source wire fields and zero/absent values. The index is not a historical-price series.",
+        "operationId": "futgg-fc27-price-index",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get FC27 published card-price index",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/price-range-changes": {
+      "get": {
+        "description": "Returns the native update feed with previous and new minimum/maximum item prices, observation times and prior extinction evidence. Choose Console or PC and optionally restrict to items extinct before their update. Pass nextCursor unchanged as before for older results; no price history is synthesized. Card, rarity, nation, club and league image URLs are returned as published; account data is excluded.",
+        "operationId": "futgg-fc27-price-range-changes",
+        "parameters": [
+          {
+            "description": "Market platform; omission uses the native Console default",
+            "enum": [
+              "ps5",
+              "pc"
+            ],
+            "in": "query",
+            "name": "platform",
+            "type": "string"
+          },
+          {
+            "description": "Only items extinct before the update; omit for all updates",
+            "enum": [
+              "yes"
+            ],
+            "in": "query",
+            "name": "extinct",
+            "type": "string"
+          },
+          {
+            "description": "Positive safe integer from nextCursor, at most9007199254740991",
+            "in": "query",
+            "name": "before",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.PriceRangeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 transfer-market price-range changes",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/prices": {
+      "get": {
+        "description": "Supports all four native Console/PC standard/dynamic publications. Dynamic columns are combined with the same publication's shared index exactly as the website does; every price/status column is checked against its item index. Returns native compact fields, not computed price estimates or history.",
+        "operationId": "futgg-fc27-prices",
+        "parameters": [
+          {
+            "default": "player-prices-ps5-dyn",
+            "description": "Native publication key; ps5 is the website's Console dataset",
+            "enum": [
+              "player-prices-ps5",
+              "player-prices-pc",
+              "player-prices-ps5-dyn",
+              "player-prices-pc-dyn"
+            ],
+            "in": "query",
+            "name": "dataset",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get FC27 published card prices",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/recent-changes": {
+      "get": {
+        "description": "Returns one page of fut.gg's Recent Changes feed (club transfers and rating changes) newest first, 24 rows per page, with the source's own total, page and pageSize. Each row carries the EA id, name, change type, previous and current club EA ids, previous and current overall and the update time. A page beyond the end is an empty page with the same total. The source ignores every other selector, so only page is accepted.",
+        "operationId": "futgg-fc27-recent-changes",
+        "parameters": [
+          {
+            "description": "One-based page, default 1",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recent FC27 player changes",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/rush": {
+      "get": {
+        "description": "Returns fut.gg's current FC Rush list: each mode's id, EA id, name, description, end time, native player requirements (including the readable requirement schema) and the filterParameters string that reproduces its player pool on the players route. The source takes no selector on this resource.",
+        "operationId": "futgg-fc27-rush",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List FC27 Rush modes",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/sbc/categories": {
+      "get": {
+        "description": "Returns every native SBC category with its slug, label, database ID, EA category ID and source active-set count. Slugs are accepted by the SBC listing; virtual Expired/Expiring Soon tabs use listing flags instead. Counts are source catalog values and are not recalculated for each listing filter.",
+        "operationId": "futgg-fc27-sbc-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover FC27 SBC categories",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/sbc/sets": {
+      "get": {
+        "description": "Reads native category/search/expiry filters and pagination. Both expiry flags true preserve the source's expired-only precedence. no_pagination=true returns the native data-only envelope and ignores pagination controls; no metadata is synthesized. Native page_size<=0 resolves its default. Preserves rewards, challenge metadata, published prices and null/false/zero values; keeps biography, account/render flags and editorial data as the source sent them.",
+        "operationId": "futgg-fc27-sbc-sets",
+        "parameters": [
+          {
+            "description": "One-based native page; default1; ignored in full-list mode",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Native integer page size; nonpositive uses source default24; ignored in full-list mode",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "description": "Native category from discovery",
+            "enum": [
+              "players",
+              "upgrades",
+              "challenges",
+              "foundations"
+            ],
+            "in": "query",
+            "name": "category_slug",
+            "type": "string"
+          },
+          {
+            "description": "Native SBC search text, up to1024bytes",
+            "in": "query",
+            "name": "search",
+            "type": "string"
+          },
+          {
+            "description": "Native expired-only selector; explicit false preserved",
+            "in": "query",
+            "name": "expired_only",
+            "type": "boolean"
+          },
+          {
+            "description": "Native expiring-soon selector; expired_only=true takes source precedence",
+            "in": "query",
+            "name": "expiring_soon",
+            "type": "boolean"
+          },
+          {
+            "description": "Native full-list mode; source returns data without page fields",
+            "in": "query",
+            "name": "no_pagination",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse FC27 squad building challenges",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/sbc/sets/by-challenge/{id}": {
+      "get": {
+        "description": "Uses a native EA challenge identity from challengeEaIds or challenges[].eaId and returns its parent set. This resource does not return a standalone challenge DTO. Database IDs and EA set IDs are different namespaces. No biography, account access or solver execution.",
+        "operationId": "futgg-fc27-sbc-set-by-challenge",
+        "parameters": [
+          {
+            "description": "Positive EA challenge ID from a native set",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 parent SBC set by EA challenge ID",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/sbc/sets/by-ea/{id}": {
+      "get": {
+        "description": "Uses the native EA set identity from listing eaId, not the set database id or an EA challenge ID. Returns the same public set/challenge/reward metadata as the slug resource. No account or solver execution.",
+        "operationId": "futgg-fc27-sbc-set-by-ea",
+        "parameters": [
+          {
+            "description": "Positive EA set ID from set eaId",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 SBC set by EA set ID",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/sbc/sets/{slug}": {
+      "get": {
+        "description": "Reads a source-provided FC27 set slug and returns native set, challenge, condition/reward metadata and published prices. Preserves source IDs, order, repeatability and nullable values. Keeps player biography fields, account/render flags and editorial blobs as the source sent them. Does not execute a solver or access a private club.",
+        "operationId": "futgg-fc27-sbc-set",
+        "parameters": [
+          {
+            "description": "Native FC27 slug from listing, for example27-125-riccardo-calafiori",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 SBC set detail",
+        "tags": [
+          "futgg"
+        ]
+      }
+    },
+    "/futgg/fc27/season-pass": {
+      "get": {
+        "description": "Returns current native campaign identity, dates, nullable premium currency metadata and every reward-tier row. Free and premium rows can share a level number and remain separate in source order. isPremium describes a reward tier, not user entitlement. No purchase, account access, reward aggregation or media fetch.",
+        "operationId": "futgg-fc27-season-pass",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/futgg.ResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read FC27 Season Pass reward metadata",
+        "tags": [
+          "futgg"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "futgg"
+    }
+  ]
+}

@@ -1,0 +1,2883 @@
+{
+  "platform": "futgg",
+  "operationCount": 33,
+  "operationIds": [
+    "futgg-fc27-campaign-squads",
+    "futgg-fc27-catalog",
+    "futgg-fc27-cheapest-by-rating",
+    "futgg-fc27-cheapest-price-per-rating",
+    "futgg-fc27-chemistry-style-roles",
+    "futgg-fc27-definitions",
+    "futgg-fc27-evolution",
+    "futgg-fc27-evolutions",
+    "futgg-fc27-gg-rating-ranks",
+    "futgg-fc27-gg-ratings",
+    "futgg-fc27-manager",
+    "futgg-fc27-manager-facets",
+    "futgg-fc27-manager-leagues",
+    "futgg-fc27-managers",
+    "futgg-fc27-misc-prices",
+    "futgg-fc27-objective-categories",
+    "futgg-fc27-objective-group",
+    "futgg-fc27-objective-group-by-ea",
+    "futgg-fc27-objective-group-by-objective",
+    "futgg-fc27-objective-groups",
+    "futgg-fc27-player-sorts",
+    "futgg-fc27-players",
+    "futgg-fc27-price-index",
+    "futgg-fc27-price-range-changes",
+    "futgg-fc27-prices",
+    "futgg-fc27-recent-changes",
+    "futgg-fc27-rush",
+    "futgg-fc27-sbc-categories",
+    "futgg-fc27-sbc-set",
+    "futgg-fc27-sbc-set-by-challenge",
+    "futgg-fc27-sbc-set-by-ea",
+    "futgg-fc27-sbc-sets",
+    "futgg-fc27-season-pass"
+  ],
+  "methods": {
+    "fc27_campaign_squads": "futgg-fc27-campaign-squads",
+    "fc27_catalog": "futgg-fc27-catalog",
+    "fc27_cheapest_by_rating": "futgg-fc27-cheapest-by-rating",
+    "fc27_cheapest_price_per_rating": "futgg-fc27-cheapest-price-per-rating",
+    "fc27_chemistry_style_roles": "futgg-fc27-chemistry-style-roles",
+    "fc27_definitions": "futgg-fc27-definitions",
+    "fc27_evolutions": "futgg-fc27-evolutions",
+    "fc27_evolution": "futgg-fc27-evolution",
+    "fc27_gg_rating_ranks": "futgg-fc27-gg-rating-ranks",
+    "fc27_gg_ratings": "futgg-fc27-gg-ratings",
+    "fc27_manager_facets": "futgg-fc27-manager-facets",
+    "fc27_manager_leagues": "futgg-fc27-manager-leagues",
+    "fc27_managers": "futgg-fc27-managers",
+    "fc27_manager": "futgg-fc27-manager",
+    "fc27_misc_prices": "futgg-fc27-misc-prices",
+    "fc27_objective_categories": "futgg-fc27-objective-categories",
+    "fc27_objective_groups": "futgg-fc27-objective-groups",
+    "fc27_objective_group_by_ea": "futgg-fc27-objective-group-by-ea",
+    "fc27_objective_group_by_objective": "futgg-fc27-objective-group-by-objective",
+    "fc27_objective_group": "futgg-fc27-objective-group",
+    "fc27_player_sorts": "futgg-fc27-player-sorts",
+    "fc27_players": "futgg-fc27-players",
+    "fc27_price_index": "futgg-fc27-price-index",
+    "fc27_price_range_changes": "futgg-fc27-price-range-changes",
+    "fc27_prices": "futgg-fc27-prices",
+    "fc27_recent_changes": "futgg-fc27-recent-changes",
+    "fc27_rush": "futgg-fc27-rush",
+    "fc27_sbc_categories": "futgg-fc27-sbc-categories",
+    "fc27_sbc_sets": "futgg-fc27-sbc-sets",
+    "fc27_sbc_set_by_challenge": "futgg-fc27-sbc-set-by-challenge",
+    "fc27_sbc_set_by_ea": "futgg-fc27-sbc-set-by-ea",
+    "fc27_sbc_set": "futgg-fc27-sbc-set",
+    "fc27_season_pass": "futgg-fc27-season-pass"
+  },
+  "operations": {
+    "futgg-fc27-campaign-squads": {
+      "id": "futgg-fc27-campaign-squads",
+      "method": "GET",
+      "path": "/futgg/fc27/campaign-squads",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-catalog": {
+      "id": "futgg-fc27-catalog",
+      "method": "GET",
+      "path": "/futgg/fc27/catalog",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-cheapest-by-rating": {
+      "id": "futgg-fc27-cheapest-by-rating",
+      "method": "GET",
+      "path": "/futgg/fc27/cheapest-by-rating",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "platform",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ps5",
+            "pc"
+          ]
+        },
+        {
+          "name": "nation_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "club_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "rarity_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "rarity_squad_id",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        },
+        {
+          "name": "excluded_rarity_squad_id",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        },
+        {
+          "name": "positions",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "0",
+            "3",
+            "5",
+            "7",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "23",
+            "25",
+            "27"
+          ]
+        },
+        {
+          "name": "foot",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "gender",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "body_types",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "name": "accelerate_types",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "skill_moves",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name": "weak_foot",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name": "holographic_type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "show_holographics",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "only"
+          ]
+        },
+        {
+          "name": "overall__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "overall__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "grading_score__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "grading_score__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "number_of_positions__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "number_of_positions__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_plus_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_plus_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_plus_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_plus_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pc_price__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pc_price__lte",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Market platform; omission uses the native Console default",
+          "enum": [
+            "ps5",
+            "pc"
+          ],
+          "in": "query",
+          "name": "platform",
+          "type": "string"
+        },
+        {
+          "description": "Nation eaId from the catalog",
+          "in": "query",
+          "name": "nation_id",
+          "type": "integer"
+        },
+        {
+          "description": "League eaId from the catalog",
+          "in": "query",
+          "name": "league_id",
+          "type": "integer"
+        },
+        {
+          "description": "Native grouped-club eaId from the catalog",
+          "in": "query",
+          "name": "club_id",
+          "type": "integer"
+        },
+        {
+          "description": "Rarity eaId from the catalog",
+          "in": "query",
+          "name": "rarity_id",
+          "type": "integer"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Native campaign-squad id values from campaign-squads; CSV OR selection, distinct from rarity/player EA IDs",
+          "in": "query",
+          "items": {
+            "type": "integer"
+          },
+          "name": "rarity_squad_id",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Native campaign-squad id values to exclude; CSV selection",
+          "in": "query",
+          "items": {
+            "type": "integer"
+          },
+          "name": "excluded_rarity_squad_id",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated primary/alternative positions:0,3,5,7,10,12,14,16,18,23,25,27; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              0,
+              3,
+              5,
+              7,
+              10,
+              12,
+              14,
+              16,
+              18,
+              23,
+              25,
+              27
+            ],
+            "type": "integer"
+          },
+          "name": "positions",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated strong-foot codes:1 right,2 left; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "name": "foot",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated native gender codes:1 male,2 female; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "name": "gender",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated native body-type codes:1,2,3,4,5,6,7,8,9,10; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "type": "integer"
+          },
+          "name": "body_types",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated possible chemistry-style codes:1 explosive,2 lengthy,3 controlled; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "type": "integer"
+          },
+          "name": "accelerate_types",
+          "type": "array"
+        },
+        {
+          "description": "Native player name search text, up to 1024 bytes",
+          "in": "query",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "type": "integer"
+          },
+          "name": "skill_moves",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "type": "integer"
+          },
+          "name": "weak_foot",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated native types:1 Regular (holographic),2 Pristine; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "name": "holographic_type",
+          "type": "array"
+        },
+        {
+          "description": "Omit for native Hide mode; true includes holographics,only restricts to holographics",
+          "enum": [
+            "true",
+            "only"
+          ],
+          "in": "query",
+          "name": "show_holographics",
+          "type": "string"
+        },
+        {
+          "description": "Native inclusive lower bound: Min OVR (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "overall__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max OVR (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "overall__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Item Score (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "grading_score__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Item Score (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "grading_score__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Price (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "price__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Price (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "price__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Positions (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "number_of_positions__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Positions (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "number_of_positions__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min PlayStyles (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max PlayStyles (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min PlayStyles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_plus_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max PlayStyles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_plus_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Roles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Roles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Roles++ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_plus_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Roles++ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_plus_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Price (pc); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "pc_price__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Price (pc); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "pc_price__lte",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-cheapest-price-per-rating": {
+      "id": "futgg-fc27-cheapest-price-per-rating",
+      "method": "GET",
+      "path": "/futgg/fc27/cheapest-price-per-rating",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-chemistry-style-roles": {
+      "id": "futgg-fc27-chemistry-style-roles",
+      "method": "GET",
+      "path": "/futgg/fc27/chemistry-style-roles",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-definitions": {
+      "id": "futgg-fc27-definitions",
+      "method": "GET",
+      "path": "/futgg/fc27/definitions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated EA item IDs, 1 to 100",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-evolutions": {
+      "id": "futgg-fc27-evolutions",
+      "method": "GET",
+      "path": "/futgg/fc27/evolutions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "only_expired",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_cosmetics",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "no_pagination",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "One-based source page; omission resolves native page1",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Native integer size; nonpositive uses source default30; ignored in full mode",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "description": "Native evolution name search, up to1024bytes",
+          "in": "query",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "description": "Native expired-list selector; explicit false preserved",
+          "in": "query",
+          "name": "only_expired",
+          "type": "boolean"
+        },
+        {
+          "description": "Native option that widens source cosmetic coverage; not an exclusive type predicate",
+          "in": "query",
+          "name": "include_cosmetics",
+          "type": "boolean"
+        },
+        {
+          "description": "Return source data-only full-list mode; ignores paging controls",
+          "in": "query",
+          "name": "no_pagination",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-evolution": {
+      "id": "futgg-fc27-evolution",
+      "method": "GET",
+      "path": "/futgg/fc27/evolutions/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native evolution slug from listing; numeric prefix is the site evolution ID, not EA ID",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-gg-rating-ranks": {
+      "id": "futgg-fc27-gg-rating-ranks",
+      "method": "GET",
+      "path": "/futgg/fc27/gg-rating-ranks",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-gg-ratings": {
+      "id": "futgg-fc27-gg-ratings",
+      "method": "GET",
+      "path": "/futgg/fc27/gg-ratings",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-manager-facets": {
+      "id": "futgg-fc27-manager-facets",
+      "method": "GET",
+      "path": "/futgg/fc27/manager-facets",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-manager-leagues": {
+      "id": "futgg-fc27-manager-leagues",
+      "method": "GET",
+      "path": "/futgg/fc27/manager-leagues",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-managers": {
+      "id": "futgg-fc27-managers",
+      "method": "GET",
+      "path": "/futgg/fc27/managers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "platform",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ps5",
+            "pc"
+          ]
+        },
+        {
+          "name": "quality",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "bronze",
+            "silver",
+            "gold"
+          ]
+        },
+        {
+          "name": "extinct",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "only",
+            "hide"
+          ]
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "nation",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "league",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native platform; omission uses the source default",
+          "enum": [
+            "ps5",
+            "pc"
+          ],
+          "in": "query",
+          "name": "platform",
+          "type": "string"
+        },
+        {
+          "description": "Native card quality; all is a no-filter sentinel",
+          "enum": [
+            "all",
+            "bronze",
+            "silver",
+            "gold"
+          ],
+          "in": "query",
+          "name": "quality",
+          "type": "string"
+        },
+        {
+          "description": "Native price-listing selector",
+          "enum": [
+            "all",
+            "only",
+            "hide"
+          ],
+          "in": "query",
+          "name": "extinct",
+          "type": "string"
+        },
+        {
+          "description": "Native name search, at most100characters",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "description": "queryValue from manager facet nations",
+          "in": "query",
+          "name": "nation",
+          "type": "integer"
+        },
+        {
+          "description": "queryValue from manager facet leagues;0is unresolved",
+          "in": "query",
+          "name": "league",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive minimum;0is explicit and affects unpriced records",
+          "in": "query",
+          "name": "min_price",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive maximum",
+          "in": "query",
+          "name": "max_price",
+          "type": "integer"
+        },
+        {
+          "description": "Positive native page; out-of-range pages retain404",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Native page size1through96",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-manager": {
+      "id": "futgg-fc27-manager",
+      "method": "GET",
+      "path": "/futgg/fc27/managers/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native manager ID from the manager list; distinct from nation/league selectors",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-misc-prices": {
+      "id": "futgg-fc27-misc-prices",
+      "method": "GET",
+      "path": "/futgg/fc27/misc-prices",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "platform",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "ps5",
+            "pc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native publication platform",
+          "enum": [
+            "ps5",
+            "pc"
+          ],
+          "in": "query",
+          "name": "platform",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-objective-categories": {
+      "id": "futgg-fc27-objective-categories",
+      "method": "GET",
+      "path": "/futgg/fc27/objective-categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-objective-groups": {
+      "id": "futgg-fc27-objective-groups",
+      "method": "GET",
+      "path": "/futgg/fc27/objectives",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category_slug",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "coming-soon",
+            "foundations",
+            "seasonal",
+            "campaigns",
+            "live-events",
+            "milestones",
+            "mastery",
+            "fc-pro"
+          ]
+        },
+        {
+          "name": "no_pagination",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "hide_expired",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_unreleased",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native one-based page, default1",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Native size; nonpositive resolves default30; ignored in full mode",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "description": "Native group category",
+          "enum": [
+            "coming-soon",
+            "foundations",
+            "seasonal",
+            "campaigns",
+            "live-events",
+            "milestones",
+            "mastery",
+            "fc-pro"
+          ],
+          "in": "query",
+          "name": "category_slug",
+          "type": "string"
+        },
+        {
+          "description": "Return native complete data-only envelope",
+          "in": "query",
+          "name": "no_pagination",
+          "type": "boolean"
+        },
+        {
+          "description": "Native flag; omission and explicit presence differ as described",
+          "in": "query",
+          "name": "hide_expired",
+          "type": "boolean"
+        },
+        {
+          "description": "Include source-published taskless preview metadata",
+          "in": "query",
+          "name": "include_unreleased",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-objective-group-by-ea": {
+      "id": "futgg-fc27-objective-group-by-ea",
+      "method": "GET",
+      "path": "/futgg/fc27/objectives/by-ea/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Positive EA group ID from listing eaId",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-objective-group-by-objective": {
+      "id": "futgg-fc27-objective-group-by-objective",
+      "method": "GET",
+      "path": "/futgg/fc27/objectives/by-objective/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Positive child EA objective ID",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-objective-group": {
+      "id": "futgg-fc27-objective-group",
+      "method": "GET",
+      "path": "/futgg/fc27/objectives/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native objective group slug from listing",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-player-sorts": {
+      "id": "futgg-fc27-player-sorts",
+      "method": "GET",
+      "path": "/futgg/fc27/player-sorts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "platform",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "console",
+            "pc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "console",
+          "description": "Native UI price-platform context",
+          "enum": [
+            "console",
+            "pc"
+          ],
+          "in": "query",
+          "name": "platform",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-players": {
+      "id": "futgg-fc27-players",
+      "method": "GET",
+      "path": "/futgg/fc27/players",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "nation_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "league_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "club_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "rarity_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "rarity_squad_id",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        },
+        {
+          "name": "excluded_rarity_squad_id",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        },
+        {
+          "name": "positions",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "0",
+            "3",
+            "5",
+            "7",
+            "10",
+            "12",
+            "14",
+            "16",
+            "18",
+            "23",
+            "25",
+            "27"
+          ]
+        },
+        {
+          "name": "foot",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "gender",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "body_types",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "name": "accelerate_types",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "skill_moves",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name": "weak_foot",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name": "holographic_type",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array",
+          "enum": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "name": "show_holographics",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "only"
+          ]
+        },
+        {
+          "name": "overall__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "overall__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "grading_score__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "grading_score__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "number_of_positions__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "number_of_positions__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_plus_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "playstyles_plus_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_plus_count__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "role_plus_plus_count__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pc_price__gte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pc_price__lte",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sorts",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "-attribute_acceleration",
+            "-attribute_aggression",
+            "-attribute_agility",
+            "-attribute_balance",
+            "-attribute_ball_control",
+            "-attribute_composure",
+            "-attribute_crossing",
+            "-attribute_curve",
+            "-attribute_defensive_awareness",
+            "-attribute_dribbling",
+            "-attribute_finishing",
+            "-attribute_fk_accuracy",
+            "-attribute_gk_diving",
+            "-attribute_gk_handling",
+            "-attribute_gk_kicking",
+            "-attribute_gk_positioning",
+            "-attribute_gk_reflexes",
+            "-attribute_heading_accuracy",
+            "-attribute_interceptions",
+            "-attribute_jumping",
+            "-attribute_long_passing",
+            "-attribute_long_shots",
+            "-attribute_penalties",
+            "-attribute_positioning",
+            "-attribute_reactions",
+            "-attribute_short_passing",
+            "-attribute_shot_power",
+            "-attribute_sliding_tackle",
+            "-attribute_sprint_speed",
+            "-attribute_stamina",
+            "-attribute_standing_tackle",
+            "-attribute_strength",
+            "-attribute_vision",
+            "-attribute_volleys",
+            "-created_at",
+            "-current_price",
+            "-face_defending",
+            "-face_dribbling",
+            "-face_pace",
+            "-face_passing",
+            "-face_physicality",
+            "-face_shooting",
+            "-gg_rating",
+            "-gk_face_diving",
+            "-gk_face_handling",
+            "-gk_face_kicking",
+            "-gk_face_positioning",
+            "-gk_face_reflexes",
+            "-gk_face_speed",
+            "-grading_score",
+            "-number_of_all_playstyles",
+            "-number_of_playstyles",
+            "-number_of_playstyles_plus",
+            "-overall",
+            "-pc_current_price",
+            "-pos_0_gg_rating",
+            "-pos_10_gg_rating",
+            "-pos_12_gg_rating",
+            "-pos_14_gg_rating",
+            "-pos_16_gg_rating",
+            "-pos_18_gg_rating",
+            "-pos_23_gg_rating",
+            "-pos_25_gg_rating",
+            "-pos_27_gg_rating",
+            "-pos_3_gg_rating",
+            "-pos_5_gg_rating",
+            "-pos_7_gg_rating",
+            "-role_10_gg_rating",
+            "-role_11_gg_rating",
+            "-role_12_gg_rating",
+            "-role_13_gg_rating",
+            "-role_14_gg_rating",
+            "-role_15_gg_rating",
+            "-role_16_gg_rating",
+            "-role_17_gg_rating",
+            "-role_1_gg_rating",
+            "-role_23_gg_rating",
+            "-role_24_gg_rating",
+            "-role_25_gg_rating",
+            "-role_26_gg_rating",
+            "-role_27_gg_rating",
+            "-role_2_gg_rating",
+            "-role_37_gg_rating",
+            "-role_38_gg_rating",
+            "-role_39_gg_rating",
+            "-role_3_gg_rating",
+            "-role_40_gg_rating",
+            "-role_45_gg_rating",
+            "-role_46_gg_rating",
+            "-role_47_gg_rating",
+            "-role_48_gg_rating",
+            "-role_49_gg_rating",
+            "-role_4_gg_rating",
+            "-role_50_gg_rating",
+            "-role_51_gg_rating",
+            "-role_52_gg_rating",
+            "-role_53_gg_rating",
+            "-role_54_gg_rating",
+            "-role_55_gg_rating",
+            "-role_56_gg_rating",
+            "-role_57_gg_rating",
+            "-role_58_gg_rating",
+            "-role_5_gg_rating",
+            "-role_63_gg_rating",
+            "-role_64_gg_rating",
+            "-role_65_gg_rating",
+            "-role_66_gg_rating",
+            "-role_6_gg_rating",
+            "-role_71_gg_rating",
+            "-role_72_gg_rating",
+            "-role_74_gg_rating",
+            "-role_75_gg_rating",
+            "-role_7_gg_rating",
+            "-role_8_gg_rating",
+            "-role_9_gg_rating",
+            "-total_face_stats",
+            "-total_igs",
+            "attribute_acceleration",
+            "attribute_aggression",
+            "attribute_agility",
+            "attribute_balance",
+            "attribute_ball_control",
+            "attribute_composure",
+            "attribute_crossing",
+            "attribute_curve",
+            "attribute_defensive_awareness",
+            "attribute_dribbling",
+            "attribute_finishing",
+            "attribute_fk_accuracy",
+            "attribute_gk_diving",
+            "attribute_gk_handling",
+            "attribute_gk_kicking",
+            "attribute_gk_positioning",
+            "attribute_gk_reflexes",
+            "attribute_heading_accuracy",
+            "attribute_interceptions",
+            "attribute_jumping",
+            "attribute_long_passing",
+            "attribute_long_shots",
+            "attribute_penalties",
+            "attribute_positioning",
+            "attribute_reactions",
+            "attribute_short_passing",
+            "attribute_shot_power",
+            "attribute_sliding_tackle",
+            "attribute_sprint_speed",
+            "attribute_stamina",
+            "attribute_standing_tackle",
+            "attribute_strength",
+            "attribute_vision",
+            "attribute_volleys",
+            "created_at",
+            "current_price",
+            "face_defending",
+            "face_dribbling",
+            "face_pace",
+            "face_passing",
+            "face_physicality",
+            "face_shooting",
+            "gg_rating",
+            "gk_face_diving",
+            "gk_face_handling",
+            "gk_face_kicking",
+            "gk_face_positioning",
+            "gk_face_reflexes",
+            "gk_face_speed",
+            "grading_score",
+            "number_of_all_playstyles",
+            "number_of_playstyles",
+            "number_of_playstyles_plus",
+            "overall",
+            "pc_current_price",
+            "pos_0_gg_rating",
+            "pos_10_gg_rating",
+            "pos_12_gg_rating",
+            "pos_14_gg_rating",
+            "pos_16_gg_rating",
+            "pos_18_gg_rating",
+            "pos_23_gg_rating",
+            "pos_25_gg_rating",
+            "pos_27_gg_rating",
+            "pos_3_gg_rating",
+            "pos_5_gg_rating",
+            "pos_7_gg_rating",
+            "role_10_gg_rating",
+            "role_11_gg_rating",
+            "role_12_gg_rating",
+            "role_13_gg_rating",
+            "role_14_gg_rating",
+            "role_15_gg_rating",
+            "role_16_gg_rating",
+            "role_17_gg_rating",
+            "role_1_gg_rating",
+            "role_23_gg_rating",
+            "role_24_gg_rating",
+            "role_25_gg_rating",
+            "role_26_gg_rating",
+            "role_27_gg_rating",
+            "role_2_gg_rating",
+            "role_37_gg_rating",
+            "role_38_gg_rating",
+            "role_39_gg_rating",
+            "role_3_gg_rating",
+            "role_40_gg_rating",
+            "role_45_gg_rating",
+            "role_46_gg_rating",
+            "role_47_gg_rating",
+            "role_48_gg_rating",
+            "role_49_gg_rating",
+            "role_4_gg_rating",
+            "role_50_gg_rating",
+            "role_51_gg_rating",
+            "role_52_gg_rating",
+            "role_53_gg_rating",
+            "role_54_gg_rating",
+            "role_55_gg_rating",
+            "role_56_gg_rating",
+            "role_57_gg_rating",
+            "role_58_gg_rating",
+            "role_5_gg_rating",
+            "role_63_gg_rating",
+            "role_64_gg_rating",
+            "role_65_gg_rating",
+            "role_66_gg_rating",
+            "role_6_gg_rating",
+            "role_71_gg_rating",
+            "role_72_gg_rating",
+            "role_74_gg_rating",
+            "role_75_gg_rating",
+            "role_7_gg_rating",
+            "role_8_gg_rating",
+            "role_9_gg_rating",
+            "total_face_stats",
+            "total_igs"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Nation eaId from the catalog",
+          "in": "query",
+          "name": "nation_id",
+          "type": "integer"
+        },
+        {
+          "description": "League eaId from the catalog",
+          "in": "query",
+          "name": "league_id",
+          "type": "integer"
+        },
+        {
+          "description": "Native grouped-club eaId from the catalog",
+          "in": "query",
+          "name": "club_id",
+          "type": "integer"
+        },
+        {
+          "description": "Rarity eaId from the catalog",
+          "in": "query",
+          "name": "rarity_id",
+          "type": "integer"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Native campaign-squad id values from campaign-squads; CSV OR selection, distinct from rarity/player EA IDs",
+          "in": "query",
+          "items": {
+            "type": "integer"
+          },
+          "name": "rarity_squad_id",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Native campaign-squad id values to exclude; CSV selection",
+          "in": "query",
+          "items": {
+            "type": "integer"
+          },
+          "name": "excluded_rarity_squad_id",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated primary/alternative positions:0,3,5,7,10,12,14,16,18,23,25,27; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              0,
+              3,
+              5,
+              7,
+              10,
+              12,
+              14,
+              16,
+              18,
+              23,
+              25,
+              27
+            ],
+            "type": "integer"
+          },
+          "name": "positions",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated strong-foot codes:1 right,2 left; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "name": "foot",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated native gender codes:1 male,2 female; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "name": "gender",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated native body-type codes:1,2,3,4,5,6,7,8,9,10; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "type": "integer"
+          },
+          "name": "body_types",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated possible chemistry-style codes:1 explosive,2 lengthy,3 controlled; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "type": "integer"
+          },
+          "name": "accelerate_types",
+          "type": "array"
+        },
+        {
+          "description": "Native player name search text, up to 1024 bytes",
+          "in": "query",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "type": "integer"
+          },
+          "name": "skill_moves",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated exact star selections:1,2,3,4,5; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "type": "integer"
+          },
+          "name": "weak_foot",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Comma-separated native types:1 Regular (holographic),2 Pristine; OR within selection",
+          "in": "query",
+          "items": {
+            "enum": [
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "name": "holographic_type",
+          "type": "array"
+        },
+        {
+          "description": "Omit for native Hide mode; true includes holographics,only restricts to holographics",
+          "enum": [
+            "true",
+            "only"
+          ],
+          "in": "query",
+          "name": "show_holographics",
+          "type": "string"
+        },
+        {
+          "description": "Native inclusive lower bound: Min OVR (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "overall__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max OVR (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "overall__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Item Score (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "grading_score__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Item Score (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "grading_score__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Price (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "price__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Price (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "price__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Positions (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "number_of_positions__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Positions (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "number_of_positions__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min PlayStyles (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max PlayStyles (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min PlayStyles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_plus_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max PlayStyles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "playstyles_plus_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Roles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Roles+ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Roles++ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_plus_count__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Roles++ (console); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "role_plus_plus_count__lte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive lower bound: Min Price (pc); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "pc_price__gte",
+          "type": "integer"
+        },
+        {
+          "description": "Native inclusive upper bound: Max Price (pc); zero is forwarded unchanged",
+          "in": "query",
+          "minimum": 0,
+          "name": "pc_price__lte",
+          "type": "integer"
+        },
+        {
+          "default": 1,
+          "description": "Native one-based page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 3,
+          "description": "API result count bound, 1 to 100",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "description": "Single native signed key from player-sorts discovery; omit for native GG-rating order",
+          "enum": [
+            "-attribute_acceleration",
+            "-attribute_aggression",
+            "-attribute_agility",
+            "-attribute_balance",
+            "-attribute_ball_control",
+            "-attribute_composure",
+            "-attribute_crossing",
+            "-attribute_curve",
+            "-attribute_defensive_awareness",
+            "-attribute_dribbling",
+            "-attribute_finishing",
+            "-attribute_fk_accuracy",
+            "-attribute_gk_diving",
+            "-attribute_gk_handling",
+            "-attribute_gk_kicking",
+            "-attribute_gk_positioning",
+            "-attribute_gk_reflexes",
+            "-attribute_heading_accuracy",
+            "-attribute_interceptions",
+            "-attribute_jumping",
+            "-attribute_long_passing",
+            "-attribute_long_shots",
+            "-attribute_penalties",
+            "-attribute_positioning",
+            "-attribute_reactions",
+            "-attribute_short_passing",
+            "-attribute_shot_power",
+            "-attribute_sliding_tackle",
+            "-attribute_sprint_speed",
+            "-attribute_stamina",
+            "-attribute_standing_tackle",
+            "-attribute_strength",
+            "-attribute_vision",
+            "-attribute_volleys",
+            "-created_at",
+            "-current_price",
+            "-face_defending",
+            "-face_dribbling",
+            "-face_pace",
+            "-face_passing",
+            "-face_physicality",
+            "-face_shooting",
+            "-gg_rating",
+            "-gk_face_diving",
+            "-gk_face_handling",
+            "-gk_face_kicking",
+            "-gk_face_positioning",
+            "-gk_face_reflexes",
+            "-gk_face_speed",
+            "-grading_score",
+            "-number_of_all_playstyles",
+            "-number_of_playstyles",
+            "-number_of_playstyles_plus",
+            "-overall",
+            "-pc_current_price",
+            "-pos_0_gg_rating",
+            "-pos_10_gg_rating",
+            "-pos_12_gg_rating",
+            "-pos_14_gg_rating",
+            "-pos_16_gg_rating",
+            "-pos_18_gg_rating",
+            "-pos_23_gg_rating",
+            "-pos_25_gg_rating",
+            "-pos_27_gg_rating",
+            "-pos_3_gg_rating",
+            "-pos_5_gg_rating",
+            "-pos_7_gg_rating",
+            "-role_10_gg_rating",
+            "-role_11_gg_rating",
+            "-role_12_gg_rating",
+            "-role_13_gg_rating",
+            "-role_14_gg_rating",
+            "-role_15_gg_rating",
+            "-role_16_gg_rating",
+            "-role_17_gg_rating",
+            "-role_1_gg_rating",
+            "-role_23_gg_rating",
+            "-role_24_gg_rating",
+            "-role_25_gg_rating",
+            "-role_26_gg_rating",
+            "-role_27_gg_rating",
+            "-role_2_gg_rating",
+            "-role_37_gg_rating",
+            "-role_38_gg_rating",
+            "-role_39_gg_rating",
+            "-role_3_gg_rating",
+            "-role_40_gg_rating",
+            "-role_45_gg_rating",
+            "-role_46_gg_rating",
+            "-role_47_gg_rating",
+            "-role_48_gg_rating",
+            "-role_49_gg_rating",
+            "-role_4_gg_rating",
+            "-role_50_gg_rating",
+            "-role_51_gg_rating",
+            "-role_52_gg_rating",
+            "-role_53_gg_rating",
+            "-role_54_gg_rating",
+            "-role_55_gg_rating",
+            "-role_56_gg_rating",
+            "-role_57_gg_rating",
+            "-role_58_gg_rating",
+            "-role_5_gg_rating",
+            "-role_63_gg_rating",
+            "-role_64_gg_rating",
+            "-role_65_gg_rating",
+            "-role_66_gg_rating",
+            "-role_6_gg_rating",
+            "-role_71_gg_rating",
+            "-role_72_gg_rating",
+            "-role_74_gg_rating",
+            "-role_75_gg_rating",
+            "-role_7_gg_rating",
+            "-role_8_gg_rating",
+            "-role_9_gg_rating",
+            "-total_face_stats",
+            "-total_igs",
+            "attribute_acceleration",
+            "attribute_aggression",
+            "attribute_agility",
+            "attribute_balance",
+            "attribute_ball_control",
+            "attribute_composure",
+            "attribute_crossing",
+            "attribute_curve",
+            "attribute_defensive_awareness",
+            "attribute_dribbling",
+            "attribute_finishing",
+            "attribute_fk_accuracy",
+            "attribute_gk_diving",
+            "attribute_gk_handling",
+            "attribute_gk_kicking",
+            "attribute_gk_positioning",
+            "attribute_gk_reflexes",
+            "attribute_heading_accuracy",
+            "attribute_interceptions",
+            "attribute_jumping",
+            "attribute_long_passing",
+            "attribute_long_shots",
+            "attribute_penalties",
+            "attribute_positioning",
+            "attribute_reactions",
+            "attribute_short_passing",
+            "attribute_shot_power",
+            "attribute_sliding_tackle",
+            "attribute_sprint_speed",
+            "attribute_stamina",
+            "attribute_standing_tackle",
+            "attribute_strength",
+            "attribute_vision",
+            "attribute_volleys",
+            "created_at",
+            "current_price",
+            "face_defending",
+            "face_dribbling",
+            "face_pace",
+            "face_passing",
+            "face_physicality",
+            "face_shooting",
+            "gg_rating",
+            "gk_face_diving",
+            "gk_face_handling",
+            "gk_face_kicking",
+            "gk_face_positioning",
+            "gk_face_reflexes",
+            "gk_face_speed",
+            "grading_score",
+            "number_of_all_playstyles",
+            "number_of_playstyles",
+            "number_of_playstyles_plus",
+            "overall",
+            "pc_current_price",
+            "pos_0_gg_rating",
+            "pos_10_gg_rating",
+            "pos_12_gg_rating",
+            "pos_14_gg_rating",
+            "pos_16_gg_rating",
+            "pos_18_gg_rating",
+            "pos_23_gg_rating",
+            "pos_25_gg_rating",
+            "pos_27_gg_rating",
+            "pos_3_gg_rating",
+            "pos_5_gg_rating",
+            "pos_7_gg_rating",
+            "role_10_gg_rating",
+            "role_11_gg_rating",
+            "role_12_gg_rating",
+            "role_13_gg_rating",
+            "role_14_gg_rating",
+            "role_15_gg_rating",
+            "role_16_gg_rating",
+            "role_17_gg_rating",
+            "role_1_gg_rating",
+            "role_23_gg_rating",
+            "role_24_gg_rating",
+            "role_25_gg_rating",
+            "role_26_gg_rating",
+            "role_27_gg_rating",
+            "role_2_gg_rating",
+            "role_37_gg_rating",
+            "role_38_gg_rating",
+            "role_39_gg_rating",
+            "role_3_gg_rating",
+            "role_40_gg_rating",
+            "role_45_gg_rating",
+            "role_46_gg_rating",
+            "role_47_gg_rating",
+            "role_48_gg_rating",
+            "role_49_gg_rating",
+            "role_4_gg_rating",
+            "role_50_gg_rating",
+            "role_51_gg_rating",
+            "role_52_gg_rating",
+            "role_53_gg_rating",
+            "role_54_gg_rating",
+            "role_55_gg_rating",
+            "role_56_gg_rating",
+            "role_57_gg_rating",
+            "role_58_gg_rating",
+            "role_5_gg_rating",
+            "role_63_gg_rating",
+            "role_64_gg_rating",
+            "role_65_gg_rating",
+            "role_66_gg_rating",
+            "role_6_gg_rating",
+            "role_71_gg_rating",
+            "role_72_gg_rating",
+            "role_74_gg_rating",
+            "role_75_gg_rating",
+            "role_7_gg_rating",
+            "role_8_gg_rating",
+            "role_9_gg_rating",
+            "total_face_stats",
+            "total_igs"
+          ],
+          "in": "query",
+          "name": "sorts",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-price-index": {
+      "id": "futgg-fc27-price-index",
+      "method": "GET",
+      "path": "/futgg/fc27/price-index",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-price-range-changes": {
+      "id": "futgg-fc27-price-range-changes",
+      "method": "GET",
+      "path": "/futgg/fc27/price-range-changes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "platform",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ps5",
+            "pc"
+          ]
+        },
+        {
+          "name": "extinct",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "yes"
+          ]
+        },
+        {
+          "name": "before",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Market platform; omission uses the native Console default",
+          "enum": [
+            "ps5",
+            "pc"
+          ],
+          "in": "query",
+          "name": "platform",
+          "type": "string"
+        },
+        {
+          "description": "Only items extinct before the update; omit for all updates",
+          "enum": [
+            "yes"
+          ],
+          "in": "query",
+          "name": "extinct",
+          "type": "string"
+        },
+        {
+          "description": "Positive safe integer from nextCursor, at most9007199254740991",
+          "in": "query",
+          "name": "before",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-prices": {
+      "id": "futgg-fc27-prices",
+      "method": "GET",
+      "path": "/futgg/fc27/prices",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "dataset",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "player-prices-ps5",
+            "player-prices-pc",
+            "player-prices-ps5-dyn",
+            "player-prices-pc-dyn"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "player-prices-ps5-dyn",
+          "description": "Native publication key; ps5 is the website's Console dataset",
+          "enum": [
+            "player-prices-ps5",
+            "player-prices-pc",
+            "player-prices-ps5-dyn",
+            "player-prices-pc-dyn"
+          ],
+          "in": "query",
+          "name": "dataset",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-recent-changes": {
+      "id": "futgg-fc27-recent-changes",
+      "method": "GET",
+      "path": "/futgg/fc27/recent-changes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "One-based page, default 1",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-rush": {
+      "id": "futgg-fc27-rush",
+      "method": "GET",
+      "path": "/futgg/fc27/rush",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-sbc-categories": {
+      "id": "futgg-fc27-sbc-categories",
+      "method": "GET",
+      "path": "/futgg/fc27/sbc/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-sbc-sets": {
+      "id": "futgg-fc27-sbc-sets",
+      "method": "GET",
+      "path": "/futgg/fc27/sbc/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category_slug",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "players",
+            "upgrades",
+            "challenges",
+            "foundations"
+          ]
+        },
+        {
+          "name": "search",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "expired_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "expiring_soon",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "no_pagination",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "One-based native page; default1; ignored in full-list mode",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Native integer page size; nonpositive uses source default24; ignored in full-list mode",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "description": "Native category from discovery",
+          "enum": [
+            "players",
+            "upgrades",
+            "challenges",
+            "foundations"
+          ],
+          "in": "query",
+          "name": "category_slug",
+          "type": "string"
+        },
+        {
+          "description": "Native SBC search text, up to1024bytes",
+          "in": "query",
+          "name": "search",
+          "type": "string"
+        },
+        {
+          "description": "Native expired-only selector; explicit false preserved",
+          "in": "query",
+          "name": "expired_only",
+          "type": "boolean"
+        },
+        {
+          "description": "Native expiring-soon selector; expired_only=true takes source precedence",
+          "in": "query",
+          "name": "expiring_soon",
+          "type": "boolean"
+        },
+        {
+          "description": "Native full-list mode; source returns data without page fields",
+          "in": "query",
+          "name": "no_pagination",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-sbc-set-by-challenge": {
+      "id": "futgg-fc27-sbc-set-by-challenge",
+      "method": "GET",
+      "path": "/futgg/fc27/sbc/sets/by-challenge/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Positive EA challenge ID from a native set",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-sbc-set-by-ea": {
+      "id": "futgg-fc27-sbc-set-by-ea",
+      "method": "GET",
+      "path": "/futgg/fc27/sbc/sets/by-ea/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Positive EA set ID from set eaId",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-sbc-set": {
+      "id": "futgg-fc27-sbc-set",
+      "method": "GET",
+      "path": "/futgg/fc27/sbc/sets/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native FC27 slug from listing, for example27-125-riccardo-calafiori",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "futgg-fc27-season-pass": {
+      "id": "futgg-fc27-season-pass",
+      "method": "GET",
+      "path": "/futgg/fc27/season-pass",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@crawlora-org/futgg",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted FUT.GG API. Access FC 27 players, managers, prices, evolutions, objectives, and squad-building challenges.",
+  "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=futgg-javascript-homepage",
+  "bugs": { "url": "https://github.com/Crawlora-org/crawlora-futgg/issues" },
+  "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "futgg", "fut-gg", "futgg-api", "fut-gg-api", "futgg-scraper", "fut-gg-scraper", "futgg-data", "fut-gg-data", "futgg-fc-27-players", "futgg-managers", "futgg-prices", "futgg-evolutions", "futgg-objectives", "futgg-squad-building-challenges"],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crawlora-org/crawlora-futgg",
+    "directory": "javascript"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "generate": "python3 ../scripts/generate.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
